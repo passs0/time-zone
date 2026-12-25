@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: xcode-27
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          XCODE_APP=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$XCODE_APP" ]; then
+            sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          fi
+
+      - name: Build and package DMG
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          chmod +x build.sh scripts/package_dmg.sh
+          ./scripts/package_dmg.sh "$VERSION"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Time Zone ${{ github.ref_name }}"
+          prerelease: ${{ contains(github.ref_name, 'v0.') }}
+          files: "Time Zone-*.dmg"
+          generate_notes: true
