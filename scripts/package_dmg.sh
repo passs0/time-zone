@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="${1:-0.1.0}"
+VERSION="${1:-0.2.0}"
 APP_BUNDLE="$ROOT_DIR/build/Time Zone.app"
 DMG_PATH="$ROOT_DIR/Time Zone-v${VERSION}.dmg"
 STAGING_DIR="$ROOT_DIR/build/dmg_staging"
