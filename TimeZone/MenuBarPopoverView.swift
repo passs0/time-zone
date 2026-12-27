@@ -34,6 +34,9 @@ struct MenuBarPopoverView: View {
         .onAppear {
             launchAtLogin = SMAppService.mainApp.status == .enabled
         }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+            launchAtLogin = SMAppService.mainApp.status == .enabled
+        }
     }
 
     private var insetDivider: some View {
@@ -75,13 +78,6 @@ struct MenuBarPopoverView: View {
 
                 Menu {
                     Toggle("Show City Name in Menu Bar", isOn: $store.showCityNameInMenuBar)
-
-                    Toggle("Launch at Login", isOn: Binding(
-                        get: { launchAtLogin },
-                        set: { newValue in
-                            toggleLaunchAtLogin(enabled: newValue)
-                        }
-                    ))
                 } label: {
                     Image(systemName: "ellipsis")
                         .font(.system(size: 12, weight: .medium))
@@ -318,7 +314,24 @@ struct MenuBarPopoverView: View {
     }
 
     private var footerView: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: 2) {
+            HStack {
+                Text("Launch at Login")
+                    .font(.system(size: 13))
+                Spacer()
+                Toggle("", isOn: Binding(
+                    get: { launchAtLogin },
+                    set: { newValue in
+                        toggleLaunchAtLogin(enabled: newValue)
+                    }
+                ))
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .controlSize(.small)
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
+
             Button {
                 NSApplication.shared.terminate(nil)
             } label: {
