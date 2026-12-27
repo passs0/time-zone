@@ -36,11 +36,16 @@ strip -rSTx "$MACOS_DIR/TimeZone"
 
 cp "$ROOT_DIR/TimeZone/Info.plist" "$CONTENTS_DIR/Info.plist"
 
-xcrun actool "$ROOT_DIR/TimeZone/Assets.xcassets" \
+xcrun actool "$ROOT_DIR/TimeZone/AppIcon.icon" \
     --compile "$RESOURCES_DIR" \
-    --platform macosx \
-    --minimum-deployment-target 27.0 \
     --app-icon AppIcon \
+    --compress-pngs \
+    --include-all-app-icons \
+    --enable-on-demand-resources NO \
+    --development-region en \
+    --target-device mac \
+    --minimum-deployment-target 27.0 \
+    --platform macosx \
     --output-partial-info-plist "$BUILD_DIR/assetcatalog_generated_info.plist" >/dev/null
 
 codesign --force --deep --sign - "$APP_BUNDLE"
