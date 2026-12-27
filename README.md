@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/passs0/time-zone/releases"><img src="https://img.shields.io/github/v/release/passs0/time-zone?include_prereleases&label=Pre-release&color=007AFF" alt="Pre-release" /></a>
+  <a href="https://github.com/passs0/time-zone/releases/latest"><img src="https://img.shields.io/github/v/release/passs0/time-zone?label=Latest%20Release&color=007AFF" alt="Latest Release" /></a>
   <img src="https://img.shields.io/badge/macOS-27.0%2B%20%7C%20Apple%20Silicon-black?logo=apple" alt="macOS 27.0+" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" /></a>
 </p>
@@ -29,7 +29,7 @@
 
 ## Install
 
-Download **`Time Zone-v0.2.0.dmg`** from [Releases](https://github.com/passs0/time-zone/releases) and drag `Time Zone.app` to `/Applications`.
+Download **`Time Zone-v1.0.0.dmg`** from [Releases](https://github.com/passs0/time-zone/releases/latest) and drag `Time Zone.app` to `/Applications`.
 
 Or build from source:
 ```zsh
