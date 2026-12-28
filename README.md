@@ -29,7 +29,7 @@
 
 ## Install
 
-Download **`Time Zone-v1.0.0.dmg`** from [Releases](https://github.com/passs0/time-zone/releases/latest) and drag `Time Zone.app` to `/Applications`.
+Download **`Time Zone-v1.1.0.dmg`** from [Releases](https://github.com/passs0/time-zone/releases/latest) and drag `Time Zone.app` to `/Applications`.
 
 Or build from source:
 ```zsh
