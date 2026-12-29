@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/preview.png" width="680" alt="Time Zone" />
+  <img src="assets/preview.png" width="340" alt="Time Zone" />
 </p>
 
 ---
@@ -26,10 +26,11 @@
 - **Pin one or more locations:** Show a single city or multiple locations side by side in the menu bar with country flags and optional city names.
 - **Quick gestures:** Swipe right on a location to pin or unpin it, swipe left to remove it, or right-click for quick actions.
 - **World city search:** Search major cities, countries, or any IANA time zone (including UTC) with relative day and hour offsets.
+- **Options & updates:** Toggle **Show City Name** and **Launch at Login** directly in the popover, and check for updates via **Check for Updates…**.
 
 ## Install
 
-Download **`Time Zone-v1.1.0.dmg`** from [Releases](https://github.com/passs0/time-zone/releases/latest) and drag `Time Zone.app` to `/Applications`.
+Download **`Time Zone-v1.2.0.dmg`** from [Releases](https://github.com/passs0/time-zone/releases/latest) and drag `Time Zone.app` to `/Applications`.
 
 Or build from source:
 ```zsh

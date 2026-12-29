@@ -17,16 +17,6 @@ final class ClockState: ObservableObject {
 
     private func setupObservers() {
         let center = NotificationCenter.default
-        center.addObserver(forName: NSWindow.didChangeOcclusionStateNotification, object: nil, queue: .main) { notification in
-            guard let window = notification.object as? NSWindow,
-                  window.isVisible,
-                  window.frame.height > 60,
-                  let screen = window.screen ?? NSScreen.main else { return }
-            let targetMaxY = screen.visibleFrame.maxY - 1
-            if abs(window.frame.maxY - targetMaxY) > 0.5, window.frame.maxY <= screen.visibleFrame.maxY {
-                window.setFrameOrigin(NSPoint(x: window.frame.origin.x, y: targetMaxY - window.frame.height))
-            }
-        }
         center.addObserver(forName: .NSSystemClockDidChange, object: nil, queue: .main) { [weak self] _ in
             self?.handleSystemChange()
         }

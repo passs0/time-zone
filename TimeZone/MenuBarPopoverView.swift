@@ -1,5 +1,6 @@
-import SwiftUI
+import AppKit
 import ServiceManagement
+import SwiftUI
 
 struct MenuBarPopoverView: View {
     @ObservedObject var store: LocationStore
@@ -9,7 +10,6 @@ struct MenuBarPopoverView: View {
     @State private var searchText = ""
     @State private var hoveredID: UUID?
     @State private var hoveredSearchID: String?
-    @State private var hoveredAction: String?
     @State private var measuredRowHeight: CGFloat = 41
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @FocusState private var isSearchFocused: Bool
@@ -24,13 +24,18 @@ struct MenuBarPopoverView: View {
                 addLocationView
             } else {
                 locationsListView
+
+                insetDivider
+
+                optionsSection
+
+                insetDivider
+
+                footerView
             }
-
-            insetDivider
-
-            footerView
         }
         .frame(width: 300)
+        .background(FlushMenuBarPositioner())
         .onAppear {
             launchAtLogin = SMAppService.mainApp.status == .enabled
         }
@@ -59,7 +64,7 @@ struct MenuBarPopoverView: View {
                     }
                 }
                 .buttonStyle(.plain)
-                .font(.system(size: 12, weight: .medium))
+                .font(.subheadline.weight(.medium))
                 .foregroundStyle(Color.accentColor)
             } else {
                 Button {
@@ -68,42 +73,28 @@ struct MenuBarPopoverView: View {
                     }
                 } label: {
                     Image(systemName: "plus")
-                        .font(.system(size: 12, weight: .medium))
+                        .font(.subheadline.weight(.medium))
                         .foregroundStyle(.secondary)
                         .frame(width: 20, height: 20)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .help("Add location")
-
-                Menu {
-                    Toggle("Show City Name in Menu Bar", isOn: $store.showCityNameInMenuBar)
-                } label: {
-                    Image(systemName: "ellipsis")
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(.secondary)
-                        .frame(width: 20, height: 20)
-                        .contentShape(Rectangle())
-                }
-                .menuStyle(.borderlessButton)
-                .menuIndicator(.hidden)
-                .fixedSize()
-                .help("Options")
             }
         }
         .padding(.horizontal, 14)
-        .padding(.top, 5)
+        .padding(.top, 10)
         .padding(.bottom, 8)
     }
 
     private var locationsListView: some View {
         VStack(alignment: .leading, spacing: 0) {
             if store.locations.isEmpty {
-                VStack(spacing: 6) {
+                VStack(spacing: 4) {
                     Text("No Locations Added")
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.body.weight(.medium))
                     Text("Click + to add a city.")
-                        .font(.system(size: 11))
+                        .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
@@ -168,7 +159,7 @@ struct MenuBarPopoverView: View {
                 .scrollDisabled(totalHeight <= 320)
                 .frame(height: listHeight)
                 .padding(.horizontal, 6)
-                .padding(.top, 4)
+                .padding(.vertical, 5)
             }
         }
     }
@@ -181,21 +172,21 @@ struct MenuBarPopoverView: View {
 
         return HStack(spacing: 10) {
             Text(location.flag)
-                .font(.system(size: 20))
+                .font(.title3)
 
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 5) {
                     Text(location.city)
-                        .font(.system(size: 13))
+                        .font(.body.weight(.medium))
                         .lineLimit(1)
                     if location.showInMenuBar {
                         Image(systemName: "pin.fill")
-                            .font(.system(size: 9))
+                            .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
                 }
                 Text(relStr)
-                    .font(.system(size: 11))
+                    .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
@@ -203,11 +194,11 @@ struct MenuBarPopoverView: View {
             Spacer(minLength: 8)
 
             Text(timeStr)
-                .font(.system(size: 13).monospacedDigit())
+                .font(.body.monospacedDigit())
                 .foregroundStyle(.primary)
         }
         .padding(.horizontal, 8)
-        .padding(.vertical, 6)
+        .padding(.vertical, 5)
         .background(
             RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .fill(isHovered ? Color.primary.opacity(0.08) : Color.clear)
@@ -227,18 +218,18 @@ struct MenuBarPopoverView: View {
         return VStack(spacing: 6) {
             HStack(spacing: 6) {
                 Image(systemName: "magnifyingglass")
-                    .font(.system(size: 12))
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
                 TextField("Search city, country, or time zone…", text: $searchText)
                     .textFieldStyle(.plain)
-                    .font(.system(size: 13))
+                    .font(.body)
                     .focused($isSearchFocused)
                 if !searchText.isEmpty {
                     Button {
                         searchText = ""
                     } label: {
                         Image(systemName: "xmark.circle.fill")
-                            .font(.system(size: 12))
+                            .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
                     .buttonStyle(.plain)
@@ -256,9 +247,9 @@ struct MenuBarPopoverView: View {
             if results.isEmpty {
                 VStack(spacing: 4) {
                     Text("No Matching Locations")
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.body.weight(.medium))
                     Text("Try a city name, country, or IANA time zone.")
-                        .font(.system(size: 11))
+                        .font(.caption)
                         .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity)
@@ -276,23 +267,23 @@ struct MenuBarPopoverView: View {
                             } label: {
                                 HStack(spacing: 10) {
                                     Text(city.flag)
-                                        .font(.system(size: 18))
+                                        .font(.title3)
                                     VStack(alignment: .leading, spacing: 1) {
                                         Text(city.city)
-                                            .font(.system(size: 13))
+                                            .font(.body)
                                             .foregroundStyle(.primary)
                                         Text(city.country)
-                                            .font(.system(size: 11))
+                                            .font(.caption)
                                             .foregroundStyle(.secondary)
                                     }
                                     Spacer()
                                     let tz = TimeZone(identifier: city.timeZoneIdentifier) ?? .current
                                     Text(clockState.formatter.popoverTimeString(for: clockState.now, timeZone: tz))
-                                        .font(.system(size: 12).monospacedDigit())
+                                        .font(.subheadline.monospacedDigit())
                                         .foregroundStyle(.secondary)
                                 }
                                 .padding(.horizontal, 8)
-                                .padding(.vertical, 6)
+                                .padding(.vertical, 5)
                                 .background(
                                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                                         .fill(hoveredSearchID == city.id ? Color.primary.opacity(0.08) : Color.clear)
@@ -313,48 +304,49 @@ struct MenuBarPopoverView: View {
         }
     }
 
-    private var footerView: some View {
-        VStack(spacing: 2) {
-            HStack {
-                Text("Launch at Login")
-                    .font(.system(size: 13))
-                Spacer()
-                Toggle("", isOn: Binding(
+    private var optionsSection: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            ToggleRow(
+                title: "Show City Name",
+                isOn: $store.showCityNameInMenuBar
+            )
+
+            ToggleRow(
+                title: "Launch at Login",
+                isOn: Binding(
                     get: { launchAtLogin },
                     set: { newValue in
                         toggleLaunchAtLogin(enabled: newValue)
                     }
-                ))
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.small)
-            }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 5)
+                )
+            )
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 5)
+    }
 
-            Button {
+    private var footerView: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HoverMenuRow {
+                UpdateChecker.check(repo: "passs0/time-zone", appName: "Time Zone")
+            } label: {
+                Text("Check for Updates…")
+                    .font(.body)
+            }
+
+            Divider()
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+
+            HoverMenuRow {
                 NSApplication.shared.terminate(nil)
             } label: {
-                HStack {
-                    Text("Quit Time Zone")
-                        .font(.system(size: 13))
-                    Spacer()
-                }
-                .padding(.horizontal, 8)
-                .padding(.vertical, 5)
-                .background(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(hoveredAction == "quit" ? Color.primary.opacity(0.08) : Color.clear)
-                )
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .onHover { hovering in
-                hoveredAction = hovering ? "quit" : (hoveredAction == "quit" ? nil : hoveredAction)
+                Text("Quit Time Zone")
+                    .font(.body)
             }
         }
         .padding(.horizontal, 6)
-        .padding(.vertical, 4)
+        .padding(.vertical, 5)
     }
 
     private func toggleLaunchAtLogin(enabled: Bool) {
@@ -367,6 +359,123 @@ struct MenuBarPopoverView: View {
             launchAtLogin = SMAppService.mainApp.status == .enabled
         } catch {
             launchAtLogin = SMAppService.mainApp.status == .enabled
+        }
+    }
+}
+
+private struct ToggleRow: View {
+    let title: String
+    @Binding var isOn: Bool
+
+    var body: some View {
+        HStack {
+            Text(title)
+                .font(.body)
+                .foregroundStyle(.primary)
+
+            Spacer()
+
+            Toggle("", isOn: $isOn)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .controlSize(.small)
+                .tint(.accentColor)
+                .accessibilityLabel(title)
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+    }
+}
+
+private struct HoverMenuRow<Label: View>: View {
+    let action: () -> Void
+    @ViewBuilder let label: () -> Label
+    @State private var isHovered = false
+
+    var body: some View {
+        Button(action: action) {
+            label()
+                .padding(.horizontal, 8)
+                .padding(.vertical, 5)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(isHovered ? Color.primary.opacity(0.08) : Color.clear)
+                )
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering in
+            isHovered = hovering
+        }
+    }
+}
+
+private struct FlushMenuBarPositioner: NSViewRepresentable {
+    func makeNSView(context: Context) -> AnchorView { AnchorView() }
+    func updateNSView(_ nsView: AnchorView, context: Context) {
+        nsView.snapToMenuBar()
+    }
+
+    final class AnchorView: NSView {
+        nonisolated(unsafe) private var observers: [NSObjectProtocol] = []
+        private weak var observedWindow: NSWindow?
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            guard observedWindow !== window else {
+                snapToMenuBar()
+                return
+            }
+            clearObservers()
+            observedWindow = window
+            guard let window else { return }
+
+            let center = NotificationCenter.default
+            let names: [Notification.Name] = [
+                NSWindow.didBecomeKeyNotification,
+                NSWindow.didChangeOcclusionStateNotification,
+                NSWindow.didResizeNotification,
+                NSWindow.didMoveNotification
+            ]
+            for name in names {
+                let token = center.addObserver(forName: name, object: window, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated {
+                        self?.snapToMenuBar()
+                    }
+                }
+                observers.append(token)
+            }
+            snapToMenuBar()
+        }
+
+        override func viewWillDraw() {
+            super.viewWillDraw()
+            snapToMenuBar()
+        }
+
+        func snapToMenuBar() {
+            guard let window, let screen = window.screen ?? NSScreen.main else { return }
+            let targetMaxY = screen.visibleFrame.maxY
+            let delta = targetMaxY - window.frame.maxY
+            if delta > 0.25 && delta <= 16 {
+                window.setFrameOrigin(NSPoint(x: window.frame.origin.x, y: targetMaxY - window.frame.height))
+            }
+        }
+
+        private func clearObservers() {
+            let center = NotificationCenter.default
+            for token in observers {
+                center.removeObserver(token)
+            }
+            observers.removeAll()
+        }
+
+        deinit {
+            let center = NotificationCenter.default
+            for token in observers {
+                center.removeObserver(token)
+            }
         }
     }
 }

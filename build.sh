@@ -28,6 +28,7 @@ swiftc \
     -framework ServiceManagement \
     "$ROOT_DIR/TimeZone/NativeClockFormat.swift" \
     "$ROOT_DIR/TimeZone/WorldLocations.swift" \
+    "$ROOT_DIR/TimeZone/UpdateChecker.swift" \
     "$ROOT_DIR/TimeZone/MenuBarPopoverView.swift" \
     "$ROOT_DIR/TimeZone/TimeZoneApp.swift" \
     -o "$MACOS_DIR/TimeZone"
